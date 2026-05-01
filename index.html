@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f1">
+    <title>FnO Morning Desk</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="micro">Indian F&O morning scanner</p>
+          <h1>FnO Morning Desk</h1>
+        </div>
+        <div class="market-state">
+          <span id="marketStatus" class="state-dot">Loading market</span>
+          <span id="lastUpdated">--</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="control-rail" aria-label="Scanner controls">
+          <section class="panel controls-panel">
+            <div class="panel-heading">
+              <span>Budget</span>
+              <small>Today only</small>
+            </div>
+
+            <label for="budget">Amount to add</label>
+            <div class="money-input">
+              <span>Rs.</span>
+              <input id="budget" type="number" min="1000" step="500" value="15000">
+            </div>
+
+            <label for="risk">Max premium risk per trade</label>
+            <div class="range-row">
+              <input id="risk" type="range" min="10" max="100" value="45">
+              <strong id="riskValue">45%</strong>
+            </div>
+
+            <label for="target">Small target</label>
+            <div class="range-row">
+              <input id="target" type="range" min="3" max="18" value="8">
+              <strong id="targetValue">8%</strong>
+            </div>
+
+            <label for="stop">Stop loss</label>
+            <div class="range-row">
+              <input id="stop" type="range" min="2" max="15" value="5">
+              <strong id="stopValue">5%</strong>
+            </div>
+
+            <label for="indexSelect">Index option chain</label>
+            <select id="indexSelect">
+              <option value="NIFTY">NIFTY</option>
+              <option value="BANKNIFTY">BANKNIFTY</option>
+              <option value="FINNIFTY">FINNIFTY</option>
+              <option value="MIDCPNIFTY">MIDCPNIFTY</option>
+            </select>
+
+            <div class="budget-card">
+              <span>Usable risk cap</span>
+              <strong id="riskCap">Rs. 6,750</strong>
+            </div>
+          </section>
+
+          <section class="panel note-panel">
+            <span class="note-title">Guardrail</span>
+            <p>Educational scanner only. Verify live prices, lot size, spread, margin, and risk in your broker terminal before trading.</p>
+          </section>
+        </aside>
+
+        <section class="main-board">
+          <div class="sentiment-strip" id="sentimentStrip">
+            <article class="metric large">
+              <span>Morning bias</span>
+              <strong id="biasTone">Loading</strong>
+              <small id="biasReason">Collecting India-only signals</small>
+            </article>
+            <article class="metric">
+              <span>NIFTY</span>
+              <strong id="niftyValue">--</strong>
+              <small id="niftyMove">--</small>
+            </article>
+            <article class="metric">
+              <span>BANKNIFTY</span>
+              <strong id="bankValue">--</strong>
+              <small id="bankMove">--</small>
+            </article>
+            <article class="metric">
+              <span>India VIX</span>
+              <strong id="vixValue">--</strong>
+              <small id="vixMove">--</small>
+            </article>
+            <article class="metric">
+              <span>PCR</span>
+              <strong id="pcrValue">--</strong>
+              <small>Nearest expiry</small>
+            </article>
+          </div>
+
+          <section class="panel table-panel">
+            <div class="panel-heading table-heading">
+              <div>
+                <span>Budget-fit option buys</span>
+                <small id="candidateSubhead">Nearest expiry candidates</small>
+              </div>
+              <button id="refreshBtn" type="button" title="Refresh market data" aria-label="Refresh market data">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-14.1-4.8L4 8.1V3H2v8h8V9H5.4l1.9-1.9A6.1 6.1 0 0 1 18 11h2Zm-2 4.9a6.1 6.1 0 0 1-10.7 1L5.4 15H10v-2H2v8h2v-5.1l1.9 1.9A8.1 8.1 0 0 0 20 13h-2a6 6 0 0 1-1.9 4.4Z"/></svg>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Symbol</th>
+                    <th>Side</th>
+                    <th>Strike</th>
+                    <th>Premium</th>
+                    <th>Lot cost</th>
+                    <th>Target</th>
+                    <th>Stop</th>
+                    <th>Signal</th>
+                    <th>Fit</th>
+                  </tr>
+                </thead>
+                <tbody id="candidateRows">
+                  <tr><td colspan="9" class="empty">Loading option chain...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="lower-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <span>F&O movers</span>
+                <small>Underlying watch</small>
+              </div>
+              <div id="moverList" class="mover-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <span>India market news</span>
+                <small id="newsSource">RSS</small>
+              </div>
+              <div id="newsList" class="news-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <span>Actions today</span>
+                <small id="eventHeat">-- heat</small>
+              </div>
+              <div id="eventList" class="event-list"></div>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/script.js" type="module"></script>
+  </body>
+</html>

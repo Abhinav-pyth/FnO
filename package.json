@@ -1,0 +1,15 @@
+{
+  "name": "fno-morning-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Morning scanner for Indian F&O traders using free data sources and Vercel serverless functions.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check api/_utils.js && node --check api/market.js && node --check api/news.js && node --check api/events.js && node --check script.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
